@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern React Event UI</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      min-height:100vh;
+      overflow-x:hidden;
+
+      /* DOUBLE GRADIENT COLORS */
+      background:
+      linear-gradient(135deg,
+      rgba(15,23,42,0.9),
+      rgba(88,28,135,0.9),
+      rgba(236,72,153,0.8)),
+      linear-gradient(45deg,
+      #00c6ff,
+      #0072ff,
+      #ff0080,
+      #7928ca);
+
+      background-size:400% 400%;
+      animation:bgMove 12s ease infinite;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+    }
+
+    @keyframes bgMove{
+      0%{
+        background-position:0% 50%;
+      }
+      50%{
+        background-position:100% 50%;
+      }
+      100%{
+        background-position:0% 50%;
+      }
+    }
+
+    .container{
+      width:100%;
+      max-width:1200px;
+      padding:35px;
+
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.2);
+      backdrop-filter:blur(18px);
+
+      border-radius:35px;
+
+      box-shadow:
+      0 10px 40px rgba(0,0,0,0.4),
+      inset 0 0 20px rgba(255,255,255,0.08);
+
+      position:relative;
+      overflow:hidden;
+    }
+
+    .container::before{
+      content:"";
+      position:absolute;
+      width:350px;
+      height:350px;
+      background:linear-gradient(#00c6ff,#ff00ff);
+      border-radius:50%;
+      filter:blur(90px);
+      top:-100px;
+      left:-120px;
+      opacity:0.4;
+    }
+
+    .container::after{
+      content:"";
+      position:absolute;
+      width:300px;
+      height:300px;
+      background:linear-gradient(#ffbe0b,#fb5607);
+      border-radius:50%;
+      filter:blur(80px);
+      bottom:-100px;
+      right:-80px;
+      opacity:0.35;
+    }
+
+    .title{
+      text-align:center;
+      font-size:50px;
+      font-weight:700;
+      margin-bottom:10px;
+
+      background:linear-gradient(to right,#fff,#ffe066,#00f5d4);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#f1f1f1;
+      margin-bottom:40px;
+      font-size:18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:28px;
+      position:relative;
+      z-index:10;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.15);
+
+      backdrop-filter:blur(12px);
+
+      border-radius:28px;
+      padding:28px;
+
+      color:white;
+
+      transition:0.5s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+      box-shadow:0 15px 35px rgba(0,0,0,0.35);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      width:140px;
+      height:140px;
+      background:rgba(255,255,255,0.15);
+      border-radius:50%;
+      top:-40px;
+      right:-40px;
+    }
+
+    .card h2{
+      margin-bottom:18px;
+      font-size:24px;
+      color:#ffffff;
+    }
+
+    .count{
+      font-size:55px;
+      font-weight:700;
+      margin:15px 0;
+      color:#ffe066;
+    }
+
+    button{
+      border:none;
+      outline:none;
+      cursor:pointer;
+
+      padding:14px 20px;
+      margin-top:15px;
+
+      border-radius:14px;
+
+      font-size:15px;
+      font-weight:600;
+
+      transition:0.35s ease;
+    }
+
+    .btn-primary{
+      background:linear-gradient(45deg,#ff0080,#ff4d6d);
+      color:white;
+      box-shadow:0 5px 15px rgba(255,0,128,0.4);
+    }
+
+    .btn-primary:hover{
+      transform:scale(1.07);
+    }
+
+    .btn-secondary{
+      background:linear-gradient(45deg,#00c6ff,#0072ff);
+      color:white;
+    }
+
+    .btn-secondary:hover{
+      transform:scale(1.05);
+    }
+
+    .btn-success{
+      background:linear-gradient(45deg,#06d6a0,#00b894);
+      color:#111;
+    }
+
+    .btn-success:hover{
+      transform:scale(1.05);
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+
+      border:none;
+      outline:none;
+
+      border-radius:14px;
+      margin-top:12px;
+
+      background:rgba(255,255,255,0.2);
+      color:white;
+
+      font-size:15px;
+    }
+
+    input::placeholder{
+      color:#eee;
+    }
+
+    .welcome{
+      margin-top:18px;
+      color:#ffe066;
+      font-size:22px;
+      font-weight:600;
+    }
+
+    .hover-box{
+      padding:25px;
+      margin-top:12px;
+
+      border-radius:18px;
+
+      background:linear-gradient(
+      135deg,
+      rgba(255,255,255,0.18),
+      rgba(255,255,255,0.08));
+
+      text-align:center;
+
+      transition:0.4s ease;
+    }
+
+    .hover-box:hover{
+      transform:scale(1.03);
+    }
+
+    .color-box{
+      width:100%;
+      height:120px;
+      border-radius:22px;
+      margin-top:20px;
+
+      border:3px solid rgba(255,255,255,0.2);
+
+      transition:0.5s ease;
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:35px;
+      color:#eee;
+      font-size:15px;
+      letter-spacing:1px;
+    }
+
+    @media(max-width:768px){
+
+      .title{
+        font-size:34px;
+      }
+
+      .container{
+        padding:25px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+const appTitle = "✨ Advanced React Event Handling UI";
+
+function EventCard(props){
+  return(
+    <div className="card">
+      <h2>{props.title}</h2>
+      {props.children}
+    </div>
+  );
+}
+
+function App(){
+
+  const [count,setCount] = React.useState(0);
+
+  const [name,setName] = React.useState("");
+
+  const [bgColor,setBgColor] = React.useState(
+    "linear-gradient(45deg,#ff0080,#7928ca)"
+  );
+
+  const [hoverText,setHoverText] =
+  React.useState("👆 Hover Here");
+
+  const increaseCount = () =>{
+    setCount(count + 1);
+  }
+
+  const resetCount = () =>{
+    setCount(0);
+  }
+
+  const handleInput = (e) =>{
+    setName(e.target.value);
+  }
+
+  const mouseEnter = () =>{
+    setHoverText("🔥 Mouse Entered!");
+  }
+
+  const mouseLeave = () =>{
+    setHoverText("😎 Mouse Left!");
+  }
+
+  // DOUBLE COLOR GRADIENTS
+  const changeColor = () =>{
+
+    const gradients = [
+
+      "linear-gradient(45deg,#ff0080,#7928ca)",
+
+      "linear-gradient(45deg,#00c6ff,#0072ff)",
+
+      "linear-gradient(45deg,#06d6a0,#00b894)",
+
+      "linear-gradient(45deg,#ffbe0b,#fb5607)",
+
+      "linear-gradient(45deg,#8338ec,#3a86ff)",
+
+      "linear-gradient(45deg,#f72585,#7209b7)"
+    ];
+
+    const random =
+    gradients[Math.floor(Math.random()*gradients.length)];
+
+    setBgColor(random);
+  }
+
+  const submitForm = (e) =>{
+    e.preventDefault();
+    alert("🎉 Form Submitted Successfully!");
+  }
+
+  return(
+
+    <div className="container">
+
+      <h1 className="title">{appTitle}</h1>
+
+      <p className="subtitle">
+        Beautiful Glassmorphism + Double Gradient React Design 🚀
+      </p>
+
+      <div className="grid">
+
+        <EventCard title="🖱 Click Event">
+
+          <p>Current Count</p>
+
+          <div className="count">{count}</div>
+
+          <button
+            className="btn-primary"
+            onClick={increaseCount}
+          >
+            Increase Count
+          </button>
+
+          <br/>
+
+          <button
+            className="btn-secondary"
+            onDoubleClick={resetCount}
+          >
+            Double Click Reset
+          </button>
+
+        </EventCard>
+
+        <EventCard title="⌨ Input Event">
+
+          <p>Enter Your Name</p>
+
+          <input
+            type="text"
+            placeholder="Type here..."
+            onChange={handleInput}
+          />
+
+          <div className="welcome">
+            Welcome, {name || "Guest"} ✨
+          </div>
+
+        </EventCard>
+
+        <EventCard title="🐭 Mouse Events">
+
+          <div
+            className="hover-box"
+
+            onMouseEnter={mouseEnter}
+            onMouseLeave={mouseLeave}
+          >
+            <h3>{hoverText}</h3>
+          </div>
+
+        </EventCard>
+
+        <EventCard title="🎨 Dynamic Gradient Color">
+
+          <button
+            className="btn-success"
+            onClick={changeColor}
+          >
+            Change Gradient
+          </button>
+
+          <div
+            className="color-box"
+            style={{background:bgColor}}
+          >
+          </div>
+
+        </EventCard>
+
+        <EventCard title="📩 Form Submit">
+
+          <form onSubmit={submitForm}>
+
+            <input
+              type="email"
+              placeholder="Enter Email"
+            />
+
+            <button
+              className="btn-primary"
+              type="submit"
+            >
+              Submit Form
+            </button>
+
+          </form>
+
+        </EventCard>
+
+      </div>
+
+      <div className="footer">
+        🚀 Modern React Multiple Event Handling Design
+      </div>
+
+    </div>
+
+  );
+}
+
+ReactDOM
+.createRoot(document.getElementById("root"))
+.render(<App />);
+
+</script>
+
+</body>
+</html>
